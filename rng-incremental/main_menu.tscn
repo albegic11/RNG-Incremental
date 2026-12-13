@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://buxnlr00bf4u"]
+
+[ext_resource type="FontFile" uid="uid://d36jx7f726avw" path="res://Orbitron/static/Orbitron-Black.ttf" id="1_06t4h"]
+[ext_resource type="Script" uid="uid://j74b6jftdpmb" path="res://main_menu.gd" id="1_fu7sn"]
+[ext_resource type="FontFile" uid="uid://cdedorxf6te66" path="res://Orbitron/static/Orbitron-Bold.ttf" id="3_jix8l"]
+[ext_resource type="Texture2D" uid="uid://ghr6hlm4fhtu" path="res://bh.png" id="4_glbon"]
+[ext_resource type="Texture2D" uid="uid://dwtfoatcso1rx" path="res://rings.png" id="5_nlkkf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lnwsv"]
+bg_color = Color(0.078431375, 0.078431375, 0.16862746, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.22352941, 0.1882353, 0.37254903, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a0bnj"]
+bg_color = Color(0.47058824, 0.23921569, 0.85882354, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_da043"]
+bg_color = Color(0.6509804, 0.41960785, 1, 1)
+
+[sub_resource type="Environment" id="Environment_lnwsv"]
+background_mode = 3
+glow_enabled = true
+glow_intensity = 2.93
+glow_bloom = 0.31
+
+[node name="MainMenu" type="Control" unique_id=107970092]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fu7sn")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=849275992]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="Panel" type="Panel" parent="VBoxContainer" unique_id=1519083942]
+custom_minimum_size = Vector2(1080, 1080)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lnwsv")
+
+[node name="Label" type="Label" parent="VBoxContainer/Panel" unique_id=658294730]
+z_index = 10
+layout_mode = 0
+offset_top = 4.0
+offset_right = 1920.0
+offset_bottom = 131.0
+theme_override_colors/font_color = Color(0.9411765, 0.92941177, 1, 1)
+theme_override_fonts/font = ExtResource("1_06t4h")
+theme_override_font_sizes/font_size = 160
+text = "RNG INCREMENTAL"
+horizontal_alignment = 1
+
+[node name="Control" type="Control" parent="VBoxContainer/Panel" unique_id=1140397478]
+custom_minimum_size = Vector2(0, 820)
+anchors_preset = 0
+offset_left = -3.0
+offset_top = 7.0
+offset_right = 1917.0
+offset_bottom = 827.0
+
+[node name="Button" type="Button" parent="VBoxContainer/Panel" unique_id=1889325607]
+layout_mode = 0
+offset_left = 610.0
+offset_top = 870.0
+offset_right = 1273.0
+offset_bottom = 1059.0
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.9411765, 0.92941177, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.9411765, 0.92941177, 1, 1)
+theme_override_colors/font_hover_color = Color(0.9411765, 0.92941177, 1, 1)
+theme_override_fonts/font = ExtResource("3_jix8l")
+theme_override_font_sizes/font_size = 150
+theme_override_styles/normal = SubResource("StyleBoxFlat_a0bnj")
+theme_override_styles/hover = SubResource("StyleBoxFlat_da043")
+text = "  PLAY  "
+
+[node name="Bh" type="Sprite2D" parent="VBoxContainer/Panel" unique_id=1755065357]
+z_index = 6
+position = Vector2(924, 539)
+texture = ExtResource("4_glbon")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=496622271]
+environment = SubResource("Environment_lnwsv")
+
+[node name="CosmicParticles" type="CPUParticles2D" parent="." unique_id=2128931175]
+z_index = 5
+position = Vector2(960, 540)
+amount = 250
+lifetime = 0.27
+speed_scale = 0.75
+explosiveness = 0.3
+randomness = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(960, 540)
+initial_velocity_min = 10.0
+initial_velocity_max = 25.0
+scale_amount_min = 5.0
+scale_amount_max = 10.0
+color = Color(0.65882355, 0.33333334, 0.96862745, 1)
+
+[node name="Rings" type="Sprite2D" parent="." unique_id=259417347]
+z_index = 2
+position = Vector2(962.49994, 544.00006)
+scale = Vector2(1.1136496, 1.1896746)
+texture = ExtResource("5_nlkkf")
+
+[connection signal="pressed" from="VBoxContainer/Panel/Button" to="." method="_on_button_pressed"]
